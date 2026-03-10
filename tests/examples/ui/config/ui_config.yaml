@@ -1,0 +1,21 @@
+# UI Test Configuration Example
+
+environment:
+  name: UI_EXAMPLE
+  testsuite: tests.examples.ui.test_ui_example
+  tenant: default
+
+general:
+  log_level: INFO
+  timeout: 30
+
+targets:
+  ui:
+    url: https://example.com
+    browser: chromium
+    headless: true
+    window_size: "1920,1080"
+
+clients:
+  ui:
+    - test_framework.clients.ui.PlaywrightBrowser

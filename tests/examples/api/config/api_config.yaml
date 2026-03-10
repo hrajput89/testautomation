@@ -1,0 +1,26 @@
+# API Test Configuration Example
+# 
+# This configuration demonstrates how to set up API tests.
+# Override values using environment variables prefixed with TESTFW_
+
+environment:
+  name: API_EXAMPLE
+  testsuite: tests.examples.api.test_api_example
+  tenant: default
+
+general:
+  log_level: INFO
+  timeout: 30
+  fail_fast: false
+
+targets:
+  api:
+    url: https://jsonplaceholder.typicode.com
+    timeout: 30
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+
+clients:
+  api:
+    - test_framework.clients.api.RestClient
